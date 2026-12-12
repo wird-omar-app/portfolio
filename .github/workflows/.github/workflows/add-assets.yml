@@ -1,0 +1,45 @@
+name: add-assets
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/add-assets.yml"
+permissions:
+  contents: write
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download images
+        run: |
+          curl -sSL --fail -o "cafe-poster.png" "https://github.com/user-attachments/assets/aa800229-fd7c-4a55-b4a1-50392cd3fb91"
+          curl -sSL --fail -o "carousel-1.png" "https://github.com/user-attachments/assets/d56a08b9-c783-4a09-b6ad-4353023df0bd"
+          curl -sSL --fail -o "carousel-2.png" "https://github.com/user-attachments/assets/fe646696-c93d-4c89-9602-05bcfa2268f3"
+          curl -sSL --fail -o "carousel-3.png" "https://github.com/user-attachments/assets/801cecc2-6b59-4868-9392-979fbcef5349"
+          curl -sSL --fail -o "coffee-poster.jpg" "https://github.com/user-attachments/assets/0cd5f443-f34e-40c5-8187-36ffc976c15c"
+          curl -sSL --fail -o "comp-poster.jpg" "https://github.com/user-attachments/assets/1b10fc2c-ea4a-4793-9a4c-a0cb3b44a303"
+          curl -sSL --fail -o "event-poster.png" "https://github.com/user-attachments/assets/a3586380-bf41-4454-8908-aa861591f428"
+          curl -sSL --fail -o "identity.png" "https://github.com/user-attachments/assets/d405a97f-c3cf-4e42-9049-aaf319ed2347"
+          curl -sSL --fail -o "perfume-poster.png" "https://github.com/user-attachments/assets/fdd68749-46a8-4018-8c17-7081ff006bd8"
+          curl -sSL --fail -o "t1.jpg" "https://github.com/user-attachments/assets/39a4bc24-7960-4a2d-9402-9769db281957"
+          curl -sSL --fail -o "t2.jpg" "https://github.com/user-attachments/assets/5f7576e8-f7d8-410a-aef4-89ccfc7be8a8"
+          curl -sSL --fail -o "t3.jpg" "https://github.com/user-attachments/assets/d7e285ab-748d-4997-ac9a-e7f44369cbc2"
+          curl -sSL --fail -o "t4.jpg" "https://github.com/user-attachments/assets/259f7289-43ac-4b04-ab05-69c17a970d11"
+          curl -sSL --fail -o "t5.jpg" "https://github.com/user-attachments/assets/fdd27d30-8847-42e4-a882-5941f5db126d"
+          curl -sSL --fail -o "t6.jpg" "https://github.com/user-attachments/assets/2cf28eaf-40d4-4af7-95dc-fc6c2482a557"
+          curl -sSL --fail -o "t7.jpg" "https://github.com/user-attachments/assets/93318816-2680-4545-9ceb-6b043befd153"
+          curl -sSL --fail -o "t8.jpg" "https://github.com/user-attachments/assets/90f58617-f864-4064-91a2-0bc03e4c0ef0"
+          curl -sSL --fail -o "t9.jpg" "https://github.com/user-attachments/assets/7bd18785-db52-4c32-85ed-b71341ecf603"
+          curl -sSL --fail -o "ui-barmaga.png" "https://github.com/user-attachments/assets/890ae393-404d-4620-a700-72fa4cd23184"
+          curl -sSL --fail -o "ui-comp.png" "https://github.com/user-attachments/assets/ada2e0d5-8257-423e-be32-3d3d08d2dc3f"
+          curl -sSL --fail -o "ui-quiz.png" "https://github.com/user-attachments/assets/e4da7a72-59e9-47c4-86c2-db5a6405710a"
+          curl -sSL --fail -o "ui-tareeqak.png" "https://github.com/user-attachments/assets/0c17cf73-5df8-462d-9a77-588e4e5c33b8"
+          ls -la *.png *.jpg
+      - name: Commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Add image assets"
+          git push
