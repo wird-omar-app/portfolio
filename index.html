@@ -1,0 +1,301 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عمر هاني علي — مصمم جرافيك</title>
+<meta name="description" content="بورتفوليو أعمال التصميم الجرافيكي: أغلفة، بوسترات، هوية بصرية، وواجهات تطبيقات ومواقع.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@400;700;900&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F7F5F0;
+    --ink:#14130F;
+    --muted:#6E6A61;
+    --line:#DAD5C9;
+    --accent:#B23C1B;
+  }
+  *{ box-sizing:border-box; }
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:'IBM Plex Sans Arabic', 'Noto Naskh Arabic', system-ui, sans-serif;
+    line-height:1.65; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 32px; }
+
+  /* ---------- header ---------- */
+  header{ padding:64px 0 40px; border-bottom:1px solid var(--line); }
+  .eyebrow{
+    font-family:'Noto Kufi Arabic'; font-size:13px; font-weight:700;
+    letter-spacing:.22em; color:var(--accent); margin:0 0 18px;
+  }
+  h1{
+    font-family:'Noto Kufi Arabic'; font-weight:900;
+    font-size:clamp(34px, 6vw, 62px); line-height:1.12; margin:0;
+    letter-spacing:-.01em;
+  }
+  .lede{
+    margin:20px 0 0; max-width:640px; font-size:clamp(16px,2.1vw,19px);
+    color:var(--muted);
+  }
+  .head-row{ display:flex; align-items:center; justify-content:space-between; gap:32px; flex-wrap:wrap; }
+
+  .btn{
+    display:inline-flex; align-items:center; gap:12px;
+    background:var(--ink); color:#F7F5F0; text-decoration:none;
+    padding:15px 26px; border-radius:2px;
+    font-weight:600; font-size:16px; letter-spacing:.01em;
+    transition:transform .15s ease, background .15s ease;
+  }
+  .btn:hover{ background:#000; transform:translateY(-1px); }
+  .btn svg{ flex:0 0 auto; }
+
+  /* ---------- sections ---------- */
+  section{ padding:72px 0; border-bottom:1px solid var(--line); }
+  .sec-head{ display:flex; align-items:baseline; gap:18px; margin-bottom:34px; flex-wrap:wrap; }
+  .num{
+    font-family:'Noto Kufi Arabic'; font-size:13px; font-weight:700;
+    letter-spacing:.16em; color:var(--muted);
+  }
+  h2{
+    font-family:'Noto Kufi Arabic'; font-weight:900; margin:0;
+    font-size:clamp(24px,3.6vw,34px); line-height:1.25;
+  }
+  .sec-note{ color:var(--muted); font-size:15px; margin:0 0 0 auto; max-width:420px; }
+
+  figure{ margin:0; }
+  figure img{ display:block; width:100%; height:auto; background:#EDEAE3; }
+  figcaption{
+    margin-top:12px; font-size:14px; color:var(--muted);
+    display:flex; gap:10px; align-items:baseline;
+  }
+  figcaption b{ color:var(--ink); font-weight:600; }
+
+  .grid-3{ display:grid; grid-template-columns:repeat(3,1fr); gap:26px; }
+  .grid-2{ display:grid; grid-template-columns:repeat(2,1fr); gap:26px; }
+  .posters{ display:grid; grid-template-columns:repeat(3,1fr); gap:26px; align-items:start; }
+  .posters .wide{ grid-column:span 3; }
+  .posters .wide img{ max-width:900px; margin:0 auto; }
+  .posters .tall img{ aspect-ratio:4/5; object-fit:cover; }
+
+  .browser{ border:1px solid var(--line); background:#fff; }
+  .browser .bar{
+    display:flex; align-items:center; gap:7px; padding:11px 14px;
+    border-bottom:1px solid var(--line); background:#F2EFE8;
+  }
+  .browser .dot{ width:9px; height:9px; border-radius:50%; background:#CFC9BC; }
+  .browser .url{
+    margin-right:auto; direction:ltr; font-size:12px; color:var(--muted);
+    font-family:ui-monospace, monospace; letter-spacing:.01em;
+  }
+  .browser img{ display:block; width:100%; height:auto; }
+
+  .shots{ display:grid; grid-template-columns:1fr 1fr; gap:26px; }
+  .shots .span2{ grid-column:span 2; }
+
+  /* ---------- contact ---------- */
+  .contact{ background:var(--ink); color:#F7F5F0; border-bottom:0; }
+  .contact h2{ color:#F7F5F0; }
+  .contact .lede{ color:rgba(247,245,240,.66); }
+  .contact .btn{ background:#F7F5F0; color:var(--ink); }
+  .contact .btn:hover{ background:#fff; }
+  .contact-inner{ display:flex; align-items:flex-end; justify-content:space-between; gap:32px; flex-wrap:wrap; }
+  .contact .num{ color:rgba(247,245,240,.45); }
+
+  footer{ padding:34px 0 48px; font-size:13px; color:var(--muted); display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+
+  @media (max-width:900px){
+    .grid-3, .posters{ grid-template-columns:repeat(2,1fr); }
+    .posters .wide{ grid-column:span 2; }
+    .shots{ grid-template-columns:1fr; }
+  }
+  @media (max-width:620px){
+    .wrap{ padding:0 20px; }
+    header{ padding:44px 0 30px; }
+    section{ padding:52px 0; }
+    .grid-3, .posters, .grid-2{ grid-template-columns:1fr; }
+    .posters .wide{ grid-column:span 1; }
+    .sec-note{ margin:0; }
+  }
+
+  /* ---------- print / PDF ---------- */
+  @media print{
+    @page{ size:A4; margin:14mm 12mm; }
+    *{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    body{ background:#fff; font-size:11pt; }
+    .wrap{ max-width:none; padding:0; }
+    header{ padding:0 0 10mm; }
+    section{ padding:8mm 0; page-break-inside:auto; }
+    figure, .browser, .grid-3 > *, .posters > *, .shots > *{ page-break-inside:avoid; }
+    h1{ font-size:30pt; }
+    h2{ font-size:16pt; }
+    .grid-3, .posters{ gap:6mm; }
+    .shots{ gap:6mm; }
+    .lede{ font-size:11pt; }
+    .contact{ background:#14130F !important; padding:10mm; }
+    a{ text-decoration:none; color:inherit; }
+    .btn{ border:1px solid #14130F; }
+    .contact .btn{ border:1px solid #F7F5F0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="head-row">
+      <div>
+        <p class="eyebrow">بورتفوليو</p>
+        <h1>عمر هاني علي</h1>
+        <p class="lede">تصميم جرافيك: أغلفة فيديو، بوسترات وإعلانات، هوية بصرية، وواجهات تطبيقات ومواقع. كل حاجة هنا متصممة ومبنية من الصفر.</p>
+      </div>
+      <a class="btn" href="https://wa.me/201550432572" target="_blank" rel="noopener">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15c-1.5 0-2.97-.4-4.25-1.16l-.3-.18-3.12.82.83-3.04-.2-.31a8.22 8.22 0 0 1-1.26-4.37c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.17 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.56.12-.17.25-.64.8-.79.96-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.23-.17-.48-.29Z"/></svg>
+        كلّمني على واتساب
+      </a>
+    </div>
+  </div>
+</header>
+
+<section id="thumbnails">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="num">٠١</span>
+      <h2>أغلفة يوتيوب</h2>
+      <p class="sec-note">أغلفة سلسلة تعليم بايثون: نفس نظام الخطوط والألوان في كل حلقة، ورقم الحلقة باين من الموبايل.</p>
+    </div>
+    <div class="grid-3">
+      <figure><img src="https://github.com/user-attachments/assets/39a4bc24-7960-4a2d-9402-9769db281957" alt="غلاف حلقة الدوال"><figcaption><b>الحلقة ٨</b> الدوال</figcaption></figure>
+      <figure><img src="https://github.com/user-attachments/assets/5f7576e8-f7d8-410a-aef4-89ccfc7be8a8" alt="غلاف حلقة الحلقات التكرارية"><figcaption><b>الحلقة ٥</b> الحلقات التكرارية</figcaption></figure>
+      <figure><img src="https://github.com/user-attachments/assets/d7e285ab-748d-4997-ac9a-e7f44369cbc2" alt="غلاف حلقة القواميس والمجموعات"><figcaption><b>الحلقة ٧</b> القواميس والمجموعات</figcaption></figure>
+      <figure><img src="https://github.com/user-attachments/assets/259f7289-43ac-4b04-ab05-69c17a970d11" alt="غلاف حلقة القوائم"><figcaption><b>الحلقة ٦</b> القوائم</figcaption></figure>
+      <figure><img src="https://github.com/user-attachments/assets/fdd27d30-8847-42e4-a882-5941f5db126d" alt="غلاف حلقة الملفات والأخطاء"><figcaption><b>الحلقة ٩</b> الملفات والأخطاء</figcaption></figure>
+      <figure><img src="https://github.com/user-attachments/assets/2cf28eaf-40d4-4af7-95dc-fc6c2482a557" alt="غلاف حلقة الشروط"><figcaption><b>الحلقة ٤</b> الشروط if و else</figcaption></figure>
+      <figure><img src="https://github.com/user-attachments/assets/93318816-2680-4545-9ceb-6b043befd153" alt="غلاف حلقة المتغيرات"><figcaption><b>الحلقة ٢</b> المتغيرات وأنواع البيانات</figcaption></figure>
+      <figure><img src="https://github.com/user-attachments/assets/90f58617-f864-4064-91a2-0bc03e4c0ef0" alt="غلاف حلقة العمليات الحسابية"><figcaption><b>الحلقة ٣</b> العمليات والنصوص</figcaption></figure>
+      <figure><img src="https://github.com/user-attachments/assets/7bd18785-db52-4c32-85ed-b71341ecf603" alt="غلاف حلقة المشروع"><figcaption><b>الحلقة ١٠</b> مشروع لعبة تخمين الرقم</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="posters">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="num">٠٢</span>
+      <h2>بوسترات وإعلانات</h2>
+      <p class="sec-note">بوسترات مطبوعة وسوشيال، كل واحد باتجاه مختلف: صورة حقيقية مع ورق وختم، تايبوجرافي دافي، وأسود فاخر.</p>
+    </div>
+
+    <div class="posters">
+      <figure class="wide">
+        <img src="https://github.com/user-attachments/assets/0cd5f443-f34e-40c5-8187-36ffc976c15c" alt="بوستر قهوة الأصيل">
+        <figcaption><b>قهوة الأصيل</b> صورة قهوة مرخّصة CC0 + كارت ورق بحواف مقطوعة + ختم مطاطي · ملف بطبقات PSD منفصلة</figcaption>
+      </figure>
+
+      <figure class="tall">
+        <img src="https://github.com/user-attachments/assets/aa800229-fd7c-4a55-b4a1-50392cd3fb91" alt="بوستر عرض افتتاح كافيه">
+        <figcaption><b>عرض الافتتاح</b> بوستر كافيه · تايبوجرافي كوفي مع أشعة وخطوط مطبوعة</figcaption>
+      </figure>
+
+      <figure class="tall">
+        <img src="https://github.com/user-attachments/assets/a3586380-bf41-4454-8908-aa861591f428" alt="بوستر ليلة أناشيد">
+        <figcaption><b>ليلة أناشيد</b> بوستر أمسية · إطار محراب ونقش هندسي بخطوط رفيعة</figcaption>
+      </figure>
+
+      <figure class="tall">
+        <img src="https://github.com/user-attachments/assets/fdd68749-46a8-4018-8c17-7081ff006bd8" alt="بوستر عطر ليل">
+        <figcaption><b>عطر ليل</b> إعلان منتج · الزجاجة والزجاج والتدرجات مرسومة SVG</figcaption>
+      </figure>
+
+      <figure class="tall">
+        <img src="https://github.com/user-attachments/assets/1b10fc2c-ea4a-4793-9a4c-a0cb3b44a303" alt="بوستر مسابقة حفظ القرآن">
+        <figcaption><b>مسابقة حفظ القرآن</b> بوستر إعلان مسابقة · أسود وذهبي</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="identity">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="num">٠٣</span>
+      <h2>هوية بصرية</h2>
+      <p class="sec-note">علامة كاملة لمحمصة قهوة: الشعار، لوحة الألوان بالأكواد، الخطوط، الكارت، والعلبة والكيس.</p>
+    </div>
+    <figure>
+      <img src="https://github.com/user-attachments/assets/d405a97f-c3cf-4e42-9049-aaf319ed2347" alt="ورقة هوية بصرية لعلامة دكان">
+      <figcaption><b>دكان — محمصة قهوة</b> شعار + بالِت + تايبوغرافي + كارت + تغليف</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="social">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="num">٠٤</span>
+      <h2>سوشيال ميديا</h2>
+      <p class="sec-note">كاروسيل ٣ سلايدات لحساب تعليم برمجة: غلاف، محتوى، ودعوة للمتابعة.</p>
+    </div>
+    <div class="grid-3">
+      <figure><img src="https://github.com/user-attachments/assets/d56a08b9-c783-4a09-b6ad-4353023df0bd" alt="سلايد غلاف الكاروسيل"><figcaption><b>١</b> الغلاف</figcaption></figure>
+      <figure><img src="https://github.com/user-attachments/assets/fe646696-c93d-4c89-9602-05bcfa2268f3" alt="سلايد محتوى الكاروسيل"><figcaption><b>٢</b> المحتوى</figcaption></figure>
+      <figure><img src="https://github.com/user-attachments/assets/801cecc2-6b59-4868-9392-979fbcef5349" alt="سلايد دعوة المتابعة"><figcaption><b>٣</b> الدعوة للمتابعة</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="ui">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="num">٠٥</span>
+      <h2>واجهات مواقع وتطبيقات</h2>
+      <p class="sec-note">صفحات كاملة بتصميم ومحتوى: صفحة تحميل تطبيق، منصة كورسات بمحرر كود، وصفحة مسابقة.</p>
+    </div>
+    <div class="shots">
+      <div class="browser">
+        <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">tareeqak</span></div>
+        <img src="https://github.com/user-attachments/assets/0c17cf73-5df8-462d-9a77-588e4e5c33b8" alt="صفحة تحميل تطبيق طريقك للجنة">
+      </div>
+      <div class="browser">
+        <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">barmaga / competition</span></div>
+        <img src="https://github.com/user-attachments/assets/ada2e0d5-8257-423e-be32-3d3d08d2dc3f" alt="صفحة مسابقة حفظ القرآن">
+      </div>
+      <div class="browser">
+        <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">barmaga-minute</span></div>
+        <img src="https://github.com/user-attachments/assets/890ae393-404d-4620-a700-72fa4cd23184" alt="منصة كورسات بمحرر كود">
+      </div>      <div class="browser">
+        <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">barmaga / quiz</span></div>
+        <img src="https://github.com/user-attachments/assets/e4da7a72-59e9-47c4-86c2-db5a6405710a" alt="صفحة سؤال المسابقة">
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-inner">
+      <div>
+        <span class="num">٠٦ · تواصل</span>
+        <h2 style="margin-top:14px">عندك شغل تصميم؟</h2>
+        <p class="lede">ابعتلي على واتساب: أغلفة، بوسترات، هوية بصرية، أو تصميم صفحة كاملة.</p>
+      </div>
+      <a class="btn" href="https://wa.me/201550432572" target="_blank" rel="noopener">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15c-1.5 0-2.97-.4-4.25-1.16l-.3-.18-3.12.82.83-3.04-.2-.31a8.22 8.22 0 0 1-1.26-4.37c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.17 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.56.12-.17.25-.64.8-.79.96-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.23-.17-.48-.29Z"/></svg>
+        راسلني على واتساب
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; width:100%">
+    <span>عمر هاني علي — القاهرة، مصر</span>
+    <span>جميع الأعمال المعروضة من تصميمي</span>
+  </div>
+</footer>
+
+</body>
+</html>
