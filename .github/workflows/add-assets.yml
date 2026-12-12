@@ -17,14 +17,25 @@ jobs:
           sudo apt-get install -y -qq fonts-noto-color-emoji
           sudo fc-cache -f > /dev/null
           fc-list | grep -ci emoji
+      - name: Find browser
+        run: |
+          echo "candidates:"
+          ls /usr/bin | grep -iE "chrom|google-chrome" || true
+          for b in google-chrome google-chrome-stable chromium chromium-browser; do
+            if command -v "$b" > /dev/null; then echo "CHROME=$b" >> "$GITHUB_ENV"; echo "picked $b"; break; fi
+          done
+          if [ -z "$CHROME" ]; then sudo apt-get install -y -qq chromium-browser || true; fi
       - name: Capture screenshots
         run: |
-          set -e
-          shot() { google-chrome --headless=new --no-sandbox --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --user-data-dir=/tmp/cb-$2 --virtual-time-budget=12000 --window-size=$3 --screenshot=/tmp/$2.png "$1" > /dev/null 2>&1; }
+          set -x
+          BIN="${CHROME:-chromium-browser}"
+          command -v "$BIN" || BIN=chromium
+          shot() { "$BIN" --headless=new --no-sandbox --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --user-data-dir=/tmp/cb-$2 --virtual-time-budget=12000 --window-size=$3 --screenshot=/tmp/$2.png "$1" 2>&1 | tail -3; }
           shot "https://wird-omar-app.github.io/barmaga-minute/" barmaga 1440,1500
           shot "https://wird-omar-app.github.io/barmaga/" quiz 1440,1500
           shot "https://wird-omar-app.github.io/tareeqak/competition.html" comp 1440,1500
           shot "https://wird-omar-app.github.io/tareeqak/" tareeqak 1440,1200
+          ls -la /tmp/*.png
           convert /tmp/tareeqak.png -crop 780x800+660+90 +repage ui-tareeqak.png
           convert /tmp/comp.png -crop 1440x1100+0+90 +repage -resize 1000x ui-comp.png
           convert /tmp/quiz.png -crop 1440x760+0+700 +repage -resize 1000x ui-quiz.png
