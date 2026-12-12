@@ -7,19 +7,33 @@ on:
 permissions:
   contents: write
 jobs:
-  add:
+  shots:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Download images
+      - name: Emoji font
         run: |
-          curl -sSL --fail -o "ui-tareeqak.png" "https://private-user-images.githubusercontent.com/364101123/739612331-4322a2ef-a957-4708-8280-d96160e20db1.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTcwNzY4MzUsIm5iZiI6MTc5NzA3NjUzNSwicGF0aCI6Ii8zNjQxMDExMjMvNzM5NjEyMzMxLTQzMjJhMmVmLWE5NTctNDcwOC04MjgwLWQ5NjE2MGUyMGRiMS5wbmc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjYxMjEyJTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI2MTIxMlQxMTU1MzVaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT03Mzg5NDc3NzI4NDZlMzZhYWVmN2I2MGMzNGE4ZGNjOWRjNjg0ZTU2YmU1YjNhMjk0ZTMxMTNmODU1NWFjOWY5JlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCZyZXNwb25zZS1jb250ZW50LXR5cGU9aW1hZ2UlMkZwbmcifQ.p7hK8ipQAbxUsI7iurK3GnlXqWxA2O8rq2uKIoll5Gc"
-          curl -sSL --fail -o "ui-quiz.png" "https://private-user-images.githubusercontent.com/364101123/739612326-d21fd866-8dff-4c32-b7f3-0734545de13b.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTcwNzY4MzUsIm5iZiI6MTc5NzA3NjUzNSwicGF0aCI6Ii8zNjQxMDExMjMvNzM5NjEyMzI2LWQyMWZkODY2LThkZmYtNGMzMi1iN2YzLTA3MzQ1NDVkZTEzYi5wbmc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjYxMjEyJTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI2MTIxMlQxMTU1MzVaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT0xMDgzMzI1NzU4YTRkYjFiMzk1NWVhOTJiMDk4ZmM4MzcwNTE4YmI4YTZhMzUyZTA2OWEwMmVhZGFjZjIwOTRlJlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCZyZXNwb25zZS1jb250ZW50LXR5cGU9aW1hZ2UlMkZwbmcifQ.Zf5jy4kKY6a8eg1MlQA9Y3SmZxsylcOuNQpP9VTNiPk"
-          ls -la *.png *.jpg
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-color-emoji
+          sudo fc-cache -f > /dev/null
+          fc-list | grep -ci emoji
+      - name: Capture screenshots
+        run: |
+          set -e
+          shot() { google-chrome --headless=new --no-sandbox --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --user-data-dir=/tmp/cb-$2 --virtual-time-budget=12000 --window-size=$3 --screenshot=/tmp/$2.png "$1" > /dev/null 2>&1; }
+          shot "https://wird-omar-app.github.io/barmaga-minute/" barmaga 1440,1500
+          shot "https://wird-omar-app.github.io/barmaga/" quiz 1440,1500
+          shot "https://wird-omar-app.github.io/tareeqak/competition.html" comp 1440,1500
+          shot "https://wird-omar-app.github.io/tareeqak/" tareeqak 1440,1200
+          convert /tmp/tareeqak.png -crop 780x800+660+90 +repage ui-tareeqak.png
+          convert /tmp/comp.png -crop 1440x1100+0+90 +repage -resize 1000x ui-comp.png
+          convert /tmp/quiz.png -crop 1440x760+0+700 +repage -resize 1000x ui-quiz.png
+          convert /tmp/barmaga.png -crop 1440x900+0+560 +repage -resize 1000x ui-barmaga.png
+          identify -format "%f %wx%h\n" ui-*.png
       - name: Commit
         run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
           git add -A
-          git diff --cached --quiet || git commit -m "Add remaining UI screenshots"
+          git diff --cached --quiet || git commit -m "Re-capture UI screenshots with emoji font"
           git push
